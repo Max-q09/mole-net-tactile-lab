@@ -1,0 +1,78 @@
+# Mole-Net — Bio-Inspired Tactile Sensor Array & Lab
+
+**Mole-Net** is a software simulation and interactive web lab inspired by the star-nosed mole (*Condylura cristata*). Instead of spreading touch sensors evenly, Mole-Net concentrates sensors into a high-density central "tactile fovea" (2 central rays × 10 taxels) surrounded by sparser outer rays (20 rays × 3 taxels), and tests how well compact CNNs classify 3D objects (`cube`, `sphere`) under partial, off-center contact—and how many sensors can be pruned without losing accuracy.
+
+## Highlights
+- **Physics Touch Simulator**: Static PyBullet ray-casting (`DIRECT` mode) across 80-taxel `uniform` and `mole` layouts at 100%, 50%, and 20% contact arcs.
+- **Compact CPU CNNs**: Trains at most 3 models (`uniform_cnn`, `mole_cnn` with taxel dropout, and `mole_pruned_cnn`) in ~1–2 minutes each on CPU.
+- **Inference-Only Sensor Pruning**: ANOVA F-score ranking prunes 80 → 60 sensors within a 5-point validation tolerance while maintaining **99.7%** full-contact accuracy and **~1 ms** p95 inference latency.
+- **Interactive Web UI ("Mole-Net Lab")**: FastAPI + React/TypeScript app with live Touch Lab, Sensor Layouts, Pruning Studio, Results, Method, and Bio-Inspiration (including non-penetrating biological vs. robotic wrap schematics).
+
+---
+
+## Quick Start (Run on Your System)
+
+### Prerequisites
+- **Python 3.10–3.13**
+- **Node.js 18+** (with `npm`)
+
+### 1. Clone & Install Dependencies
+```bash
+git clone https://github.com/Max-q09/Mole-Inspired-Robotic-arm-Simulation.git
+cd Mole-Inspired-Robotic-arm-Simulation
+
+# Python dependencies
+pip install -r requirements.txt
+
+# Frontend dependencies & production build
+cd ui/frontend
+npm install
+npm run build
+cd ../..
+```
+
+### 2. (Optional) Regenerate Data & Retrain Models
+Pre-trained models and results for `cube` vs `sphere` are included in `results/`. To regenerate meshes, touch data, and retrain from scratch:
+```bash
+# Windows CMD
+set PYTHONPATH=src
+python -m molenet.cli all
+
+# Linux / macOS
+PYTHONPATH=src python -m molenet.cli all
+```
+*(Use `--smoke` for a fast ~30s smoke run writing to `data_smoke/` and `results_smoke/`.)*
+
+### 3. Launch the Web App
+**Windows CMD:**
+```bat
+set PYTHONPATH=src;.
+python -m uvicorn ui.backend.app:create_app --factory --port 8000
+```
+
+**Linux / macOS:**
+```bash
+PYTHONPATH=src:. python -m uvicorn ui.backend.app:create_app --factory --port 8000
+```
+
+Open **http://localhost:8000** in your browser.
+
+---
+
+## Running Tests
+```bash
+# ML pipeline tests
+pytest tests -q
+
+# Pose-invariance check (1,500 cube/sphere combinations)
+python test.py
+
+# Backend API tests (smoke mode)
+PYTHONPATH=src:. MOLENET_SMOKE=1 pytest ui/backend/tests -q   # Linux/macOS
+
+# Frontend build, token check & unit tests
+cd ui/frontend && npm run build && npm test
+```
+
+## Limitation
+> The simulator treats objects and rays as rigid, so it cannot capture real soft bending. Results show the layout idea works, not that a physical sensor would match exactly. Accuracy targets in this project are starting guesses and should be adjusted after the first run.
