@@ -18,8 +18,8 @@
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone https://github.com/Max-q09/Mole-Inspired-Robotic-arm-Simulation.git
-cd Mole-Inspired-Robotic-arm-Simulation
+git clone https://github.com/Max-q09/mole-net-tactile-lab.git
+cd mole-net-tactile-lab
 
 # Python dependencies
 pip install -r requirements.txt
