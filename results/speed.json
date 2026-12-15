@@ -1,0 +1,62 @@
+{
+  "uniform_80": {
+    "model_only": {
+      "mean_ms": 0.5366266666502876,
+      "median_ms": 0.5152500002623128,
+      "p95_ms": 0.6923850006387512,
+      "p99_ms": 0.9507820008730047,
+      "max_ms": 1.0922000001301058
+    },
+    "end_to_end": {
+      "mean_ms": 0.737756666688559,
+      "median_ms": 0.6793999996261846,
+      "p95_ms": 1.3191099999403377,
+      "p99_ms": 1.5984190001199743,
+      "max_ms": 1.9507000006342423
+    },
+    "pass_under_budget": true
+  },
+  "mole_80": {
+    "model_only": {
+      "mean_ms": 0.4751720000028096,
+      "median_ms": 0.39650000053370604,
+      "p95_ms": 0.9595949996764831,
+      "p99_ms": 1.3345150001987347,
+      "max_ms": 1.4541999998982647
+    },
+    "end_to_end": {
+      "mean_ms": 3.4576373333129595,
+      "median_ms": 0.517150000177935,
+      "p95_ms": 1.0277949997998805,
+      "p99_ms": 1.801344999939826,
+      "max_ms": 856.9852000000537
+    },
+    "pass_under_budget": true
+  },
+  "mole_pruned_60": {
+    "model_only": {
+      "mean_ms": 0.5015900000065207,
+      "median_ms": 0.42910000001938897,
+      "p95_ms": 0.9466250003697498,
+      "p99_ms": 1.168702000386474,
+      "max_ms": 1.6520999997737817
+    },
+    "end_to_end": {
+      "mean_ms": 0.7351799999711753,
+      "median_ms": 0.5673999999089574,
+      "p95_ms": 1.529735000167421,
+      "p99_ms": 2.0388860002549336,
+      "max_ms": 2.693899999940186
+    },
+    "pass_under_budget": true
+  },
+  "_meta": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.13.7",
+    "torch": "2.12.1+cu126",
+    "threads": 1,
+    "budget_ms": 100,
+    "scope": "excludes physics simulation; measures raw taxel vector -> class label"
+  }
+}

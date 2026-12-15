@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Node / Frontend
+ui/frontend/node_modules/
+ui/frontend/dist/
+ui/frontend/test-results/
+ui/frontend/playwright-report/
+
+# Large / Smoke / Archive artefacts
+data_smoke/
+results_smoke/
+data/
+web/
+*.zip

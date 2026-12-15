@@ -1,0 +1,17 @@
+{
+  "uniform_cnn": {
+    "minutes": 1.7237811566666703,
+    "epochs": 40,
+    "best_val_acc": 0.9833333333333333
+  },
+  "mole_cnn": {
+    "minutes": 1.4127685233333371,
+    "epochs": 40,
+    "best_val_acc": 0.9827777777777778
+  },
+  "mole_pruned_cnn": {
+    "minutes": 1.4615441716666737,
+    "epochs": 40,
+    "best_val_acc": 0.9605555555555556
+  }
+}

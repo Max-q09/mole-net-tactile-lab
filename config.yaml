@@ -1,0 +1,84 @@
+seed: 42
+
+paths:
+  mesh_dir: "data/meshes"
+  data_dir: "data/touch"
+  results_dir: "results"
+  models_dir: "results/models"
+  figures_dir: "results/figures"
+  pruning_dir: "results/pruning"
+
+array:
+  n_rays: 22
+  rays_per_side: 11
+  midline_deg: -90.0
+  fan_step_deg: 13.5
+  n_cols: 10
+  mole:
+    central_rows: [10, 11]
+    central_taxels: 10
+    central_r_cm: [0.2, 1.2]
+    outer_taxels: 3
+    outer_r_cm: [0.4, 1.2]
+  uniform:
+    total_taxels: 80
+    r_cm: [0.3, 1.2]
+
+objects:
+  source: "procedural"
+  classes: [cube, sphere]
+  scale_variants: [0.9, 1.0, 1.1]
+
+sim:
+  reach_cm: 2.5
+  gap_cm: [0.0, 0.3]
+  lateral_offset_max_cm: 0.8
+  orientation_mode: "tilted"        # bio-inspired robotic array approach angle
+  max_tilt_deg: 45
+  sensor_noise_std: 0.02
+  min_hit_taxels: 3
+  max_resample_attempts: 100
+  touches_per_class: 2000           # 2 x 2000 = 4,000 touches -> 12,000 rows
+  contact_fractions: [1.0, 0.5, 0.2]
+  park_position_cm: [1000.0, 1000.0, 1000.0]
+
+data:
+  split: {train: 0.70, val: 0.15, test: 0.15}
+
+models:
+  cnn: {channels: [16, 32, 64], fc_hidden: 128, dropout: 0.1}
+
+train:
+  batch_size: 128
+  lr: 0.001
+  weight_decay: 0.0001
+  max_epochs: 40
+  patience: 15
+  seeds: [0]
+  num_threads: 4
+  max_minutes_per_model: 10
+  max_models: 3
+
+pruning:
+  method: "anova"                   # only ANOVA is implemented in the lite build
+  schedule: [80, 60, 40, 20, 10]
+  tolerance_points: 5.0
+
+speed:
+  warmup: 20
+  iterations: 300
+  threads: 1
+  budget_ms: 100
+
+targets:
+  cnn_full_mole_acc_c100_min: 0.85
+  latency_p95_ms_max: 100.0
+
+smoke:
+  touches_per_class: 100
+  max_epochs: 5
+  seeds: [0]
+  scale_variants: [1.0]
+  speed_iterations: 50
+  speed_warmup: 5
+  max_minutes_per_model: 2
