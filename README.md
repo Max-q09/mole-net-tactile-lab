@@ -6,7 +6,7 @@
 - **Physics Touch Simulator**: Static PyBullet ray-casting (`DIRECT` mode) across 80-taxel `uniform` and `mole` layouts at 100%, 50%, and 20% contact arcs.
 - **Compact CPU CNNs**: Trains at most 3 models (`uniform_cnn`, `mole_cnn` with taxel dropout, and `mole_pruned_cnn`) in ~1–2 minutes each on CPU.
 - **Inference-Only Sensor Pruning**: ANOVA F-score ranking prunes 80 → 60 sensors within a 5-point validation tolerance while maintaining **99.7%** full-contact accuracy and **~1 ms** p95 inference latency.
-- **Interactive Web UI ("Mole-Net Lab")**: FastAPI + React/TypeScript app with live Touch Lab, Sensor Layouts, Pruning Studio, Results, Method, and Bio-Inspiration (including non-penetrating biological vs. robotic wrap schematics).
+- **Interactive Web UI ("Mole-Net Lab")**: FastAPI + React/TypeScript app with live Touch Lab, Sensor Layouts, Pruning Studio, Results, Method, and Bio-Inspiration (including a real, four-frame prey-capture photo sequence and conceptual wrap schematics).
 
 ---
 
@@ -31,8 +31,21 @@ npm run build
 cd ../..
 ```
 
-### 2. (Optional) Regenerate Data & Retrain Models
-Pre-trained models and results for `cube` vs `sphere` are included in `results/`. To regenerate meshes, touch data, and retrain from scratch:
+### 2. Prepare Simulation Data
+Pre-trained models and results for `cube` vs `sphere` are included in `results/`, but generated meshes and touch datasets are not tracked. On a fresh clone, generate them before launching the live Touch Lab and Pruning Studio, using the existing models:
+
+```bash
+# Linux / macOS
+PYTHONPATH=src python -m molenet.cli build-meshes
+PYTHONPATH=src python -m molenet.cli generate-data
+
+# Windows CMD
+set PYTHONPATH=src
+python -m molenet.cli build-meshes
+python -m molenet.cli generate-data
+```
+
+To regenerate all artefacts and retrain from scratch:
 ```bash
 # Windows CMD
 set PYTHONPATH=src
@@ -67,12 +80,16 @@ pytest tests -q
 # Pose-invariance check (1,500 cube/sphere combinations)
 python test.py
 
-# Backend API tests (smoke mode)
-PYTHONPATH=src:. MOLENET_SMOKE=1 pytest ui/backend/tests -q   # Linux/macOS
+# Generate separate smoke artefacts before backend / end-to-end tests (Linux/macOS)
+PYTHONPATH=src python -m molenet.cli all --smoke
+PYTHONPATH=src:. MOLENET_SMOKE=1 pytest ui/backend/tests -q
 
 # Frontend build, token check & unit tests
 cd ui/frontend && npm run build && npm test
 ```
+
+## Biological Photo Attribution
+The real star-nosed mole photographs on Bio-Inspiration are extracted from supplementary Movie S1, clip 1 of Catania & Braun (2026), [Of Moles and Men: The Evolution and Design of Soft Tissue Forceps](https://doi.org/10.1159/000551541). © 2026 K. C. Catania & C. B. Braun; cropped and annotated, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (noncommercial use only). See the [asset provenance](ui/frontend/src/assets/tactile/PHOTO_SOURCE.md) for frame details. The photos show actual sensing and grasping; the cube/sphere illustrations are conceptual, not animal footage.
 
 ## Limitation
 > The simulator treats objects and rays as rigid, so it cannot capture real soft bending. Results show the layout idea works, not that a physical sensor would match exactly. Accuracy targets in this project are starting guesses and should be adjusted after the first run.

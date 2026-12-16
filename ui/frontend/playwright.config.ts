@@ -11,7 +11,7 @@ export default defineConfig({
     command: 'python -m uvicorn ui.backend.app:create_app --factory --host 127.0.0.1 --port 8000',
     cwd: '../..',
     env: {
-      PYTHONPATH: 'src;.',
+      PYTHONPATH: process.platform === 'win32' ? 'src;.' : 'src:.',
       MOLENET_SMOKE: '1',
     },
     url: 'http://127.0.0.1:8000/api/health',
