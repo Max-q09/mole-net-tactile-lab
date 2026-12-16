@@ -1,6 +1,7 @@
 import React from 'react';
 import { Card } from '../components/Card';
 import { Chip } from '../components/Chip';
+import { TactileDemo } from '../components/TactileDemo';
 import { WrapSchematic } from '../components/WrapSchematic';
 
 const PATHWAY_STAGES = [
@@ -122,6 +123,8 @@ export default function BioInspiration() {
           </p>
         </Card>
       </section>
+
+      <TactileDemo />
 
       <section aria-label="Biological and robotic wrap workflows" className="space-y-4">
         <div className="space-y-1">
