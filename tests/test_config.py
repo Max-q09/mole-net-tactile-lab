@@ -7,7 +7,7 @@ CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
 def test_load_and_validate_config():
     cfg = load_config(CONFIG_PATH, smoke=False)
     assert cfg.seed == 42
-    assert cfg.sim.touches_per_class == 1500
+    assert cfg.sim.touches_per_class == 2000
     assert cfg.train.max_models == 3
     assert cfg.paths.data_dir == "data/touch"
     assert cfg.paths.results_dir == "results"

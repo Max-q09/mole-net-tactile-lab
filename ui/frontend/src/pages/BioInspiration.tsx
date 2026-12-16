@@ -90,6 +90,8 @@ export default function BioInspiration() {
         </p>
       </div>
 
+      <TactileDemo />
+
       <section aria-label="Biological principle and scope" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <Card className="lg:col-span-7 space-y-3">
           <h2 className="text-xl font-semibold text-text">The Tactile Fovea Principle</h2>
@@ -111,8 +113,8 @@ export default function BioInspiration() {
         <Card className="lg:col-span-5 border-l-4 border-l-accent space-y-3">
           <h2 className="text-lg font-semibold text-text">Robotic Scope Boundary</h2>
           <p className="text-sm text-text-muted leading-relaxed">
-            We cannot control how a biological mole catches or wraps around prey—that depends on
-            soft-tissue mechanics and animal behavior. Mole-Net does{' '}
+            The mole uses its nasal rays to locate food by touch and its front teeth to grasp it.
+            Mole-Net does{' '}
             <strong className="text-text">not</strong> attempt to replicate biological catching.
           </p>
           <p className="text-sm text-text-muted leading-relaxed">
@@ -124,15 +126,13 @@ export default function BioInspiration() {
         </Card>
       </section>
 
-      <TactileDemo />
-
       <section aria-label="Biological and robotic wrap workflows" className="space-y-4">
         <div className="space-y-1">
-          <h2 className="text-xl font-semibold text-text">Biological vs. Robotic Wrap-Around Workflow</h2>
+          <h2 className="text-xl font-semibold text-text">Conceptual Wrap-Around Workflow</h2>
           <p className="text-sm text-text-muted">
-            Interactive schematic comparing how biological tentacles and articulated robotic fingers
-            conform to a Cube or Sphere without penetrating the object—and how only a subset of
-            rays make contact at any step.
+            Interactive illustration of hypothetical flexible rays and articulated robotic fingers
+            around a cube or sphere. It is not a reconstruction of animal behavior or a
+            physics simulation of the Mole-Net array.
           </p>
         </div>
         <WrapSchematic />
