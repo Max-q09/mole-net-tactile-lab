@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const ROUTES = ['/', '/nose', '/lab', '/pruning', '/results', '/method'];
+const ROUTES = ['/', '/nose', '/lab', '/pruning', '/results', '/method', '/bio-inspiration'];
 const VIEWPORTS = [360, 768, 1024, 1440];
 const LIMITATION_TEXT =
   'The simulator treats objects and rays as rigid, so it cannot capture real soft bending. Results show the layout idea works, not that a physical sensor would match exactly. Accuracy targets in this project are starting guesses and should be adjusted after the first run.';
 
 test.describe('Mole-Net Lab E2E, Accessibility, and Responsiveness', () => {
   for (const theme of ['dark', 'light'] as const) {
-    test(`all 6 routes pass axe-core serious/critical checks in ${theme} theme`, async ({ page }) => {
+    test(`all 7 routes pass axe-core serious/critical checks in ${theme} theme`, async ({ page }) => {
       const errors: string[] = [];
       page.on('console', (msg) => {
         if (msg.type() === 'error') errors.push(msg.text());
@@ -87,6 +87,21 @@ test.describe('Mole-Net Lab E2E, Accessibility, and Responsiveness', () => {
     // 5. Method: verbatim limitation text
     await page.goto('/method');
     await expect(page.getByText(LIMITATION_TEXT)).toBeVisible();
+  });
+
+  test('real prey-capture images load at mobile and desktop widths', async ({ page }) => {
+    for (const width of [360, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/bio-inspiration');
+      const sequence = page.getByRole('list', { name: 'Real prey-capture sequence' });
+      const photos = sequence.getByRole('img');
+      await expect(photos).toHaveCount(4);
+      for (const photo of await photos.all()) {
+        await photo.scrollIntoViewIfNeeded();
+        await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      }
+      await expect(page.locator('video')).toHaveCount(0);
+    }
   });
 
   test('offline state shown when backend health check fails', async ({ page }) => {
